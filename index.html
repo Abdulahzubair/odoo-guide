@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odoo Community or Enterprise</title>
+<meta name="claude:search" content="A visual beginner's guide comparing Odoo Community and Odoo Enterprise for businesses in Saudi Arabia. A drawn house lights up the rooms each edition includes; below are a licence cost slider, a Saudi requirements comparison, every app side by side, ZATCA setup stages, plans, add-on availability by version, three example companies, a chooser and a glossary. Also known as an Odoo edition comparison or ERP buying guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c141a);--ink:light-dark(#2b1a28,#f6edf3);--soft:light-dark(#66505f,#cdb9c7);--line:light-dark(#dccfd8,#4b3a47);--plum:#57364f;--teal:light-dark(#00706f,#5fd0c9);--mint:light-dark(#d9f0ec,#173d3b);--lamp:#ffd45e;--sand:light-dark(#fbe9bd,#4a3a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--lamp);color:#2b1a28}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2{line-height:1.1;margin:0 0 14px;text-wrap:balance;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+small{font-size:14px;color:var(--soft)}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{background:var(--plum);color:#fff;padding-bottom:0}
+header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end}
+header .say{align-self:center;padding-bottom:40px}
+header p{color:#f3e3ee;font-size:17px}
+.seg{display:grid;gap:8px;margin:22px 0 16px}
+.seg button{min-height:48px;padding:10px 16px;border-radius:12px;border:1.5px solid #a583a0;background:none;color:#fff;text-align:start;cursor:pointer;font-weight:500}
+.seg button:hover{background:#6b4662}.seg button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#2b1a28}
+#say{background:#442839;border-radius:12px;padding:14px 16px;min-height:104px;margin:0;font-size:16px}
+.house{display:block}
+.house>svg{display:block;width:100%;height:auto}
+.walls{background:#efe0d2;margin:0 5%;padding:8px;display:grid;gap:8px}
+.floor{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cap{color:#4a2f43;font-size:14px;font-weight:600;padding:2px 4px 0}
+.room{height:clamp(74px,9.5vw,104px);border:0;border-radius:6px;display:grid;place-content:center;justify-items:center;gap:6px;font-size:clamp(13px,1.3vw,15px);font-weight:500;cursor:pointer;padding:4px 1px;letter-spacing:-.01em;transition:background-color .45s cubic-bezier(.16,1,.3,1),color .45s}
+.room.on{background:var(--lamp);color:#2b1a28}
+.room.off{background:#57434f;color:#eadbe5}
+.room.add{background:#bfe6df;color:#0c4543;outline:2px dashed #0c6d69;outline-offset:-5px}
+.room:hover{filter:brightness(1.06)}.room[aria-pressed=true]{box-shadow:0 0 0 3px #2b1a28}
+.room:focus-visible{outline:3px solid #2b1a28;outline-offset:1px}
+header::after{content:"";display:block;height:26px;background:#3c5a4a;margin:0 calc(-1*max(5vw,16px))}
+
+.cost{background:var(--mint)}
+.cost .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);cursor:pointer}
+output{font-weight:700;font-variant-numeric:tabular-nums}
+.bar{margin:0 0 18px}.bar div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500}
+.bar b{font-size:clamp(20px,2.6vw,28px);font-variant-numeric:tabular-nums;line-height:1.2}
+.bar i{display:block;height:40px;border-radius:6px;margin-top:6px;min-width:6px;background:var(--teal);transition:width .4s cubic-bezier(.16,1,.3,1)}
+.bar i.o{width:6px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);margin-top:26px}
+.grid>*{padding:14px 12px 14px 0;border-top:1px solid var(--line)}
+.grid .h{border:0;font-weight:600;font-size:18px;padding-bottom:10px}
+.st{display:flex;gap:10px;align-items:flex-start}.st svg{width:24px;height:24px;border-radius:50%;padding:4px;stroke-width:3;margin-top:1px}
+.yes svg{background:var(--teal);color:var(--bg)}.some svg{background:var(--lamp);color:#2b1a28}.no svg{background:var(--line);color:var(--ink)}
+.need small{display:block}
+
+.ver{background:var(--sand)}
+.vt{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;margin:24px 0 16px;align-items:center}
+.vt b{text-align:center}.vt .c{min-height:48px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:500;text-align:center}
+.vt .y{background:var(--teal);color:var(--bg)}.vt .n{border:2px dashed currentColor}
+
+.ch{display:grid;gap:12px;margin:24px 0}
+.ch div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ch button{min-height:60px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);text-align:start;cursor:pointer}
+.ch button:hover{border-color:var(--ink)}
+.ch button[aria-pressed=true]{font-weight:600;border-color:transparent}
+.ch button:first-child[aria-pressed=true]{background:var(--lamp);color:#2b1a28}
+.ch button:last-child[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.tot{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--teal)}
+.tot i{background:var(--lamp);transition:width .4s cubic-bezier(.16,1,.3,1)}
+#res{font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.25;margin:16px 0 6px;max-width:none}
+
+.last{background:var(--plum);color:#fff}.last .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+ol{margin:0;padding-inline-start:26px}li{padding:0 0 12px 6px}li::marker{font-weight:700;color:var(--lamp)}
+.law{background:var(--lamp);color:#2b1a28;border-radius:14px;padding:24px;align-self:start}.law p:last-child{margin:0}
+footer{padding-block:28px}footer p{max-width:90ch;font-size:14px;color:var(--soft);margin:0 0 8px}
+
+nav{border-bottom:1px solid var(--line);padding:0 max(5vw,16px);overflow-x:auto}nav div{display:flex;gap:24px;max-width:1160px;margin:auto}
+nav a{flex:none;padding:14px 0;font-size:15px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.key button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.key button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.apps>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.apps ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.apps li{padding:6px 12px;border-radius:8px;font-size:15px;transition:opacity .3s}
+.apps .b{background:var(--lamp);color:#2b1a28}.apps .e{background:var(--teal);color:var(--bg)}.apps .dim{opacity:.18}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0;padding:0;list-style:none}
+.path li{padding:0 28px 0 0;position:relative}.path li::before{content:"";display:block;height:14px;margin:0 -28px 18px 0;background:var(--line)}
+.path li:first-child::before{border-radius:7px 0 0 7px}.path li:nth-child(2)::before{background:var(--lamp)}.path li:last-child::before{background:var(--teal);margin-right:0;border-radius:0 7px 7px 0}.path li:last-child{padding-right:0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;margin:0;padding:0;list-style:none}.facts li{padding:12px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:28px}.two ul{margin:0;padding-inline-start:20px}.two li{padding-bottom:6px}.two li::marker{color:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:22px 0 14px}th,td{text-align:start;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}thead th{border:0}
+.vt a{text-decoration-thickness:1px}.vt .n0{text-align:center;line-height:1.2}.vt .n0 strong{display:block;font-size:clamp(26px,4vw,40px)}.vt .n0 small{color:inherit}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px}.ex article{border-top:12px solid var(--lamp);padding-top:16px}.ex .t{border-color:var(--teal)}.ex strong{display:block;font-size:26px;line-height:1.2;margin:10px 0}.ex p{font-size:15.5px}
+dl{columns:2;column-gap:48px;margin:24px 0 0}dl div{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+@media(max-width:860px){.ex,.path,.two,.facts{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 22px}.path li::before{margin-right:0!important;border-radius:7px!important}dl{columns:1}}
+@media(max-width:600px){.apps>div{grid-template-columns:minmax(0,1fr);gap:8px}.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:12px 0}.stack th,.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+@media(max-width:860px){header .in,.cost .in,.last .in{grid-template-columns:minmax(0,1fr)}header .say{padding-bottom:0}.walls{margin:0 2%}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.grid .need{grid-column:1/-1;padding-bottom:2px}.grid .need~.st{border:0;padding-top:4px}.grid .h.need{display:none}.vt{gap:6px}.vt .c{font-size:13px}.ch button{padding:10px 12px;font-size:15px}.walls{padding:6px;gap:6px}.floor{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="say">
+    <h1>Odoo Community or Enterprise?</h1>
+    <p>Odoo runs a company’s sales, stock, invoices and staff in one place. Picture it as a house. Both editions share the ground floor. The upper floor is where they differ.</p>
+    <div class="seg" id="seg" role="group" aria-label="Show the house for">
+      <button data-m="com">Community, as it comes</button>
+      <button data-m="add">Community, with add-ons</button>
+      <button data-m="ent">Enterprise</button>
+    </div>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <div class="house">
+    <svg viewBox="0 0 700 130" aria-hidden="true"><path d="M520 20h54v84h-54z" fill="#c9a48f"/><path d="M512 12h70v14h-70z" fill="#efe0d2"/><path d="M0 130 110 34h480l110 96z" fill="#d9705a"/><path d="M0 130 110 34h60L70 130z" fill="#e88a73"/><path d="M0 122h700v8H0z" fill="#a84d3c"/></svg>
+    <div class="walls">
+      <div class="cap" id="up"></div><div class="floor" id="top"></div>
+      <div class="cap">Ground floor: in both editions, no licence fee on Community</div><div class="floor" id="low"></div>
+    </div>
+  </div>
+</div></header>
+<nav aria-label="Sections"><div><a href="#apps">Every app</a><a href="#saudi">Saudi needs</a><a href="#zatca">ZATCA setup</a><a href="#cost">Cost</a><a href="#addons">Add-ons</a><a href="#examples">Examples</a><a href="#choose">Choose</a><a href="#switch">Switch later</a><a href="#words">Words</a></div></nav>
+
+<section id="apps"><div class="in">
+  <h2>Every app, side by side</h2>
+  <p>Enterprise includes everything below. Community includes the yellow ones. The list follows Odoo’s own comparison page.</p>
+  <div class="key" id="key" role="group" aria-label="Highlight apps"><button data-f="">Show all</button><button data-f="b">In both editions</button><button data-f="e">Only in Enterprise</button></div>
+  <div class="apps" id="al"></div>
+</div></section>
+
+<section id="saudi"><div class="in">
+  <h2>For Saudi Arabia, payroll and reports make the difference</h2>
+  <p>ZATCA e-invoicing is free in both editions, so it should not decide your choice.</p>
+  <div class="grid" id="ksa"></div>
+</div></section>
+
+<section class="ver" id="zatca"><div class="in">
+  <h2>ZATCA goes live in three stages</h2>
+  <p>The steps are the same in both editions. At each stage you connect your sales journal, send test or real invoices, and check that ZATCA accepts them.</p>
+  <ol class="path">
+    <li><h3>Sandbox</h3><p>A shared practice area with ready-made test details. Use it to learn the steps.</p></li>
+    <li><h3>Simulation</h3><p>Your own practice area. Work on a copy of your live database, with a one-time code from the Fatoora simulation portal. These invoices have no legal value.</p></li>
+    <li><h3>Production</h3><p>The real thing. Use a one-time code from the live Fatoora portal. After the first invoice is sent, you cannot switch back to a test mode.</p></li>
+  </ol>
+  <ul class="facts">
+    <li><b>Company sales (B2B):</b> ZATCA clears the tax invoice.</li>
+    <li><b>Consumer sales (B2C):</b> Odoo adds a QR code, then reports the simplified invoice.</li>
+    <li><b>One-time codes</b> expire after 60 minutes.</li>
+    <li><b>Each sales journal</b> has to be connected separately.</li>
+    <li><b>Company details</b> must be complete before you connect.</li>
+    <li><b>Mistakes on a sent invoice</b> are corrected with a credit note, so test one.</li>
+  </ul>
+</div></section>
+
+<section class="cost" id="cost"><div class="in">
+  <div>
+    <h2>Enterprise costs more with every user</h2>
+    <p>Community has no licence fee. You pay instead for hosting, setup and someone to look after the add-ons.</p>
+    <label for="users"><output id="uo" for="users"></output> people using Odoo</label>
+    <input type="range" id="users" min="1" max="60" value="20">
+  </div>
+  <div>
+    <div class="bar"><div><span>Enterprise licence, per year</span><b id="ec"></b></div><i id="eb"></i></div>
+    <div class="bar"><div><span>Community licence, per year</span><b>$0</b></div><i class="o"></i></div>
+    <p id="cs"></p>
+    <small>Custom plan at the list price of $32 per user per month, billed yearly, seen on 27 December 2026. New customers were offered $25.50 for the first 12 months. Prices vary by country. Setup and Odoo.sh hosting are extra.</small>
+  </div>
+</div></section>
+
+<section id="plans"><div class="in">
+  <h2>Four ways to get Odoo</h2>
+  <table class="stack"><thead><tr><th>Option</th><th>Price per user, per month</th><th>Where it runs</th><th>Add your own modules?</th><th>Good for</th></tr></thead><tbody>
+  <tr><th scope="row">Community</th><td data-l="Price">No licence fee</td><td data-l="Runs on">Your own or rented server</td><td data-l="Own modules">Yes</td><td data-l="Good for">Teams with technical help</td></tr>
+  <tr><th scope="row">One App Free</th><td data-l="Price">$0 for one app, unlimited users</td><td data-l="Runs on">Odoo Online</td><td data-l="Own modules">No</td><td data-l="Good for">Trying a single app</td></tr>
+  <tr><th scope="row">Enterprise Standard</th><td data-l="Price">$16.90</td><td data-l="Runs on">Odoo Online</td><td data-l="Own modules">No</td><td data-l="Good for">Small companies with standard needs</td></tr>
+  <tr><th scope="row">Enterprise Custom</th><td data-l="Price">$32.00</td><td data-l="Runs on">Odoo Online, Odoo.sh or your own server</td><td data-l="Own modules">Yes, on Odoo.sh or your own server</td><td data-l="Good for">Several companies, Studio or special needs</td></tr>
+  </tbody></table>
+  <small>List prices billed yearly, 27 December 2026. A cheaper “light user” at $5.90 covers staff who only do things like time off, expenses, payslips or the shop till. Odoo quotes it on request.</small>
+  <div class="two">
+    <div><h3>Budget for Community</h3><ul><li>Server, backups and security updates</li><li>Setup and training</li><li>Paid add-ons, such as payment companies or Saudi payroll</li><li>A developer or partner to fix and update add-ons</li><li>Moving to a new Odoo version, including every add-on</li></ul></div>
+    <div><h3>Budget for Enterprise</h3><ul><li>Licence for each user, every year</li><li>Setup and training</li><li>Odoo.sh hosting, if you use it</li><li>Upkeep of any custom modules, which the licence does not cover</li><li>Credits for extras such as SMS and bill scanning</li></ul></div>
+  </div>
+</div></section>
+
+<section class="ver" id="addons"><div class="in">
+  <h2>On Community, check your Odoo version first</h2>
+  <p>Free add-ons from the Odoo Community Association (OCA) can fill many gaps, but they reach new versions later. Here are 16 common gaps and what was published on 27 December 2026.</p>
+  <div class="vt" id="vt"></div>
+  <p>“Available” means the add-on is published for that version. It may do less than the Enterprise app, so test it first. Payroll is a general tool, and Saudi rules still have to be added.</p>
+</div></section>
+
+<section id="examples"><div class="in">
+  <h2>Three companies, three answers</h2>
+  <p>Invented examples, using the Custom plan’s list price.</p>
+  <div class="ex">
+    <article><h3>Trading company, 60 users</h3><p>Has its own developer and unusual approval steps.</p><strong>Community</strong><p>The licence would cost $23,040 every year. That money can pay for custom work instead. Odoo 18 or 19 gives it the most free add-ons.</p><p><b>Watch out:</b> if the developer leaves, someone else must know the system.</p></article>
+    <article class="t"><h3>Clinic, 8 users</h3><p>No technical staff. Needs Saudi payroll and full accounting at launch.</p><strong>Enterprise</strong><p>About $3,072 a year. Building and maintaining payroll alone could easily cost more.</p><p><b>Watch out:</b> check the wage file with your bank before the first pay day.</p></article>
+    <article><h3>New shop, 5 users</h3><p>Needs a till, stock and ZATCA invoices. An outside accountant does the books.</p><strong>Community first</strong><p>Everything for day one is included. Enterprise would cost $1,920 a year, and can wait until the shop needs it.</p><p><b>Watch out:</b> it still needs someone to run the server and backups.</p></article>
+  </div>
+</div></section>
+
+<section id="choose"><div class="in">
+  <h2>Which one fits you?</h2>
+  <p>Pick the side that sounds like your company. The first question counts double, because every add-on needs someone to maintain it.</p>
+  <div class="ch" id="ch"></div>
+  <div class="tot" aria-hidden="true"><i id="tb"></i></div>
+  <p id="res" aria-live="polite"></p><p id="why"></p>
+</div></section>
+
+<section class="cost" id="switch"><div class="in" style="display:block">
+  <h2>You can start on Community and switch later</h2>
+  <div class="two">
+    <div><h3>How the switch works</h3><ol><li>Back up your Community database and make a test copy.</li><li>Install Enterprise on the copy and test everything.</li><li>Repeat the installation on your live system.</li><li>Enter the subscription code Odoo sends you.</li></ol></div>
+    <div><h3>What to plan for</h3><ul><li>Add-ons that do the same job as an Enterprise app may clash. Decide which one stays.</li><li>Your custom modules need testing on Enterprise.</li><li>Going back is harder, because Community cannot run the Enterprise apps you have started using.</li><li>Odoo supports each version for three years, so plan upgrades in either edition.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="last"><div class="in">
+  <div><h2>Before you commit</h2>
+  <ol><li>List what you need on day one and mark what Community lacks.</li><li>Choose the Odoo version, then confirm every add-on exists for it.</li><li>Get a yearly price for maintaining add-ons, not only building them.</li><li>Test ZATCA invoices and a credit note in simulation mode.</li><li>Test your bank’s statement and wage file formats.</li><li>Ask your accountant to check the VAT report and payroll figures.</li><li>Agree who handles backups, security updates and upgrades.</li></ol></div>
+  <div class="law"><h3>Do not copy Enterprise modules</h3><p>Odoo’s licence allows their use only with a paid subscription for the right number of users.</p><p>Building your own feature that does the same job is fine. You can also start on Community and switch to Enterprise later.</p></div>
+</div></section>
+
+<section id="words"><div class="in"><h2>Words explained</h2><dl id="dl"></dl></div></section>
+
+<footer><div class="in">
+  <p>Independent guide, not made by Odoo. Facts read from public pages and source code on 27 December 2026; add-ons were not installed or tested.</p>
+  <p>Sources: <a href="https://www.odoo.com/page/editions">edition comparison</a>, <a href="https://www.odoo.com/pricing">pricing</a>, <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/saudi_arabia.html">Saudi accounting</a>, <a href="https://www.odoo.com/documentation/19.0/applications/hr/payroll/payroll_localizations/saudi_arabia.html">Saudi payroll</a>, <a href="https://www.odoo.com/documentation/19.0/legal/licenses.html">licences</a>, <a href="https://github.com/odoo/odoo">Odoo source code</a>, <a href="https://github.com/OCA">OCA add-ons</a>, <a href="https://www.odoo.com/documentation/19.0/administration/upgrade.html">upgrades</a>, <a href="https://www.odoo.com/documentation/19.0/administration/on_premise/community_to_enterprise.html">switching editions</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const top=[
+ ['Accounting','M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','Full ledger, bank matching and financial reports.','Free OCA add-ons cover reports and bank matching. You set up the Saudi layouts.'],
+ ['Payroll','M3 7h18v10H3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M6 10v4M18 10v4','Salaries, with Saudi rules for GOSI, end of service and the wage file.','OCA has a general payroll add-on. Saudi rules need a paid add-on or custom work.'],
+ ['Helpdesk','M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 2-3 2-6 2','Customer support tickets.','OCA has a free helpdesk add-on.'],
+ ['Documents','M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','File storage, approvals and e-signatures.','OCA has free add-ons for documents and for signatures.'],
+ ['Studio','M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3','Change screens and forms without writing code.','A developer makes the changes in code.'],
+ ['Barcode','M4 6v12M8 6v12M11 6v12M15 6v12M20 6v12','Barcode scanning in the warehouse.','OCA has a free add-on for Odoo 18. Check newer versions.'],
+ ['Phone app','M7 3h10v18H7zM11 18h2','An Android and iOS app.','Use Odoo in the phone’s web browser.'],
+ ['Support','M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4','Help from Odoo, plus version upgrades.','Your own team or a partner does this.']];
+const low=[
+ ['Sales','M4 20l6-7 4 3 6-9M15 7h5v5','Customers, leads, quotes and orders.'],
+ ['Invoices','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6','Customer invoices, supplier bills and payments.'],
+ ['ZATCA','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6','Saudi e-invoicing, Phases 1 and 2, including shop receipts.'],
+ ['Stock','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8','Inventory, purchasing and basic manufacturing.'],
+ ['Shop till','M4 10h16v10H4zM7 10V4h10v6M8 14h2M12 14h2M8 17h8','Point of sale for shops and restaurants.'],
+ ['Website','M3 5h18v14H3zM3 9h18M7 13h5M7 16h9','Website builder and online shop.'],
+ ['Projects','M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z','Projects, tasks and timesheets.'],
+ ['Staff','M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6','Employees, hiring and time off.']];
+const modes={com:['Upper floor: not included','off','The upper floor is dark. Community covers daily selling, buying and stock, but not full accounting or payroll.'],
+ add:['Upper floor: you add and maintain it','add','Add-ons or custom work can fill most of these rooms, and even go beyond Enterprise. Someone has to choose, test and maintain them.'],
+ ent:['Upper floor: included, paid per user','on','Every room is lit. Odoo supplies and updates the upper floor, and you pay for each user.']};
+const s={m:'com',r:null,u:20,f:'',a:[0,0,1,1,1]};
+const room=(r,k,i,c)=>`<button class="room ${c}" data-k="${k}${i}" aria-pressed="${s.r===k+i}">${svg(r[1])}${r[0]}</button>`;
+function house(){
+ const [cap,cls,txt]=modes[s.m];
+ $('up').textContent=cap; $('top').innerHTML=top.map((r,i)=>room(r,'t',i,cls)).join(''); $('low').innerHTML=low.map((r,i)=>room(r,'l',i,'on')).join('');
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.m));
+ let t=txt+' Tap a room to see what it does.';
+ if(s.r){const r=(s.r[0]==='t'?top:low)[+s.r[1]]; t=r[0]+': '+r[2]; if(s.r[0]==='t'&&s.m!=='ent')t+=' On Community: '+r[3]}
+ $('say').textContent=t;
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s.m=b.dataset.m;s.r=null;house()}});
+document.querySelector('.walls').addEventListener('click',e=>{const b=e.target.closest('.room');if(!b)return;const k=b.dataset.k;s.r=s.r===k?null:k;house();document.querySelector(`[data-k=${k}]`).focus()});
+
+const usd=n=>'$'+n.toLocaleString('en-US');
+function cost(){const c=s.u*32*12;$('users').value=s.u;$('uo').textContent=s.u;$('ec').textContent=usd(c);$('eb').style.width=s.u/60*100+'%';
+ $('cs').textContent=`If building and maintaining the missing parts costs you less than ${usd(c)} a year, Community is cheaper.`}
+$('users').addEventListener('input',e=>{s.u=+e.target.value;cost()});
+
+const ic={yes:'M5 13l4 4L19 7',some:'M12 5v14M5 12h14',no:'M6 12h12'};
+const cell=([k,t])=>`<div class="st ${k}">${svg(ic[k])}<span>${t}</span></div>`;
+$('ksa').innerHTML='<div class="h need">What you need</div><div class="h">Community</div><div class="h">Enterprise</div>'+[
+ ['ZATCA e-invoicing','Tax authority invoices and shop receipts',['yes','Included'],['yes','Included']],
+ ['Tabby and STC Pay online','Through Paymob, from Odoo 19',['yes','Included'],['yes','Included']],
+ ['mada through Moyasar or PayTabs','Other Saudi payment companies',['some','Paid add-on'],['some','Paid add-on; check it supports Enterprise']],
+ ['VAT return report','Figures for your tax return',['some','Add-on or custom report'],['yes','Included']],
+ ['Bank statement matching','Bank entries matched to invoices',['some','OCA add-ons; test your bank’s file'],['yes','Included; ask about live feeds for your bank']],
+ ['GOSI and end of service','Social insurance and leaving pay',['some','Add-on or custom work'],['yes','Included in Saudi payroll']],
+ ['Wage file (WPS)','Proof that salaries were paid',['some','Add-on or custom work'],['yes','Included in Saudi payroll']],
+ ['Direct Qiwa or Mudad link','Government labour and wage platforms',['no','None found'],['no','Not mentioned in Odoo’s guide']]
+].map(r=>`<div class="need"><b>${r[0]}</b><small>${r[1]}</small></div>${cell(r[2])}${cell(r[3])}`).join('');
+
+const oca=[['Financial reports','account-financial-reporting',1,1,0],['Profit and loss builder','mis-builder',1,1,1],['Bank matching','account-reconcile',1,1,0],['Statement import','bank-statement-import',1,1,1],['Budgets','account-budgeting',1,1,0],['Payroll (general)','payroll',1,1,0],['Helpdesk','helpdesk',1,1,1],['Documents','dms',1,1,1],['Knowledge base','knowledge',1,1,1],['E-signature','sign',1,1,0],['Contracts and subscriptions','contract',1,1,0],['Quality checks','manufacture',1,1,0],['Resource booking','calendar',1,1,0],['Staff appraisals','hr',1,0,0],['Barcode scanning','stock-logistics-barcode',1,0,0],['Rental','vertical-rental',1,0,0]];
+$('vt').innerHTML='<span></span>'+[18,19,20].map((v,i)=>`<span class="n0">Odoo ${v}<strong>${oca.reduce((n,o)=>n+o[i+2],0)}</strong><small>of 16</small></span>`).join('')+oca.map(o=>`<a href="https://github.com/OCA/${o[1]}">${o[0]}</a>`+o.slice(2).map(v=>`<span class="c ${v?'y':'n'}">${v?'Available':'Not yet'}</span>`).join('')).join('');
+
+const apps=[['Finance','Invoicing,Payments,Expenses','Full accounting,Payroll,Expense scanning,Documents,Spreadsheet,Sign,ESG'],['Sales','CRM,Sales,Point of sale','Subscriptions,Rental,Amazon connector'],['Websites','Website builder,Online shop,Blog,Forum,Live chat,eLearning',''],['Stock and factory','Inventory,Manufacturing,Purchase,Maintenance','Barcode,Shop floor and scheduling,Product design changes (PLM),Quality'],['Staff','Employees,Recruitment,Time off,Fleet','Referrals,Appraisals'],['Marketing','Email,SMS,Events,Surveys','Social media,Marketing automation'],['Services','Projects,Timesheets','Timesheet timer and approval,Helpdesk,Planning,Appointments'],['Office','Team chat,To-do,Calendar','Approvals,Phone calls,IoT devices,Knowledge,AI'],['General','Web browser on any device','Android and iOS app,Odoo support,Version upgrades,Hosting,Studio']];
+const li=(t,c)=>t?t.split(',').map(x=>`<li class="${c}${s.f&&s.f!==c?' dim':''}">${x}</li>`).join(''):'';
+function list(){$('al').innerHTML=apps.map(a=>`<div><b>${a[0]}</b><ul>${li(a[1],'b')}${li(a[2],'e')}</ul></div>`).join('');document.querySelectorAll('#key button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===s.f))}
+$('key').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s.f=b.dataset.f;list()}});
+
+$('dl').innerHTML=[['Module or add-on','An extra piece you install to give Odoo a new feature.'],['OCA','Odoo Community Association, a non-profit group that shares free add-ons.'],['Licence','Permission to use the software. Enterprise charges for it by user.'],['Server','The computer that runs Odoo, often rented from a hosting company.'],['Odoo Online','Odoo’s simplest hosting. It does not accept custom modules.'],['Odoo.sh','Odoo’s hosting for companies with custom modules.'],['Studio','A tool for changing screens and forms without code.'],['General ledger','The full record of every financial entry.'],['Bank matching','Pairing bank transactions with invoices and bills. Also called reconciliation.'],['Sales journal','The list in Odoo where sales invoices are recorded.'],['ZATCA and Fatoora','The Saudi tax authority, and its e-invoicing platform.'],['GOSI','Saudi social insurance, paid through payroll.'],['WPS','Wage Protection System. A file shows that salaries were paid.'],['Mudad and Qiwa','Saudi platforms for wages and for labour services.'],['End of service','Money owed to an employee when they leave.'],['Credit note','A document that corrects or cancels an invoice.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+const qs=[['We have a developer or a trusted partner','Nobody here can fix technical problems'],['We have many users and a tight budget','We have only a few users'],['Our way of working is unusual','Standard ways of working suit us'],['Payroll or accounting stays in another system','We need Saudi payroll and accounting at launch'],['We want to control all the code','We want one supplier to be responsible']];
+function choose(){
+ $('ch').innerHTML=qs.map((q,i)=>`<div role="group" aria-label="Question ${i+1}">`+q.map((t,j)=>`<button id="q${i}${j}" aria-pressed="${s.a[i]===j}">${t}</button>`).join('')+'</div>').join('');
+ const c=s.a.reduce((n,v,i)=>n+(v?0:i?1:2),0); $('tb').style.width=c/6*100+'%';
+ const [a,b]=c>3?['Community looks like the better fit.',s.a[0]?'Find a reliable partner before you start, because nobody on your side can maintain the add-ons yet.':'You have the people to fill the gaps and keep them working.']:c<3?['Enterprise looks like the better fit.',s.a[0]?'You would be paying Odoo to supply and maintain what you cannot.':'Your team could still extend it with custom modules on Odoo.sh or your own server.']:['It is an even match.','Compare the yearly licence with a real quote for building and maintaining the add-ons.'];
+ $('res').textContent=a;$('why').textContent=b;
+}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.a[+b.id[1]]=+b.id[2];choose();$(b.id).focus()});
+
+const start=d=>{Object.assign(s,d||{});house();cost();choose();list()};
+const hot=window.claude?.hot; hot?.snapshot?.(()=>s); start(hot?.data); if(hot?.ready)hot.ready(start);
+}
+</script>
+</body>
+</html>
