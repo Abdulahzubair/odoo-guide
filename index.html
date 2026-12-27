@@ -94,7 +94,7 @@ nav a{flex:none;padding:14px 0;font-size:15px;font-weight:500;text-decoration:no
 .key button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .apps>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .apps ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.apps li{padding:6px 12px;border-radius:8px;font-size:15px;transition:opacity .3s}
-.apps .b{background:var(--lamp);color:#2b1a28}.apps .e{background:var(--teal);color:var(--bg)}.apps .dim{opacity:.18}
+.apps .b{background:var(--lamp);color:#2b1a28}.apps .e{background:var(--teal);color:var(--bg)}
 .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0;padding:0;list-style:none}
 .path li{padding:0 28px 0 0;position:relative}.path li::before{content:"";display:block;height:14px;margin:0 -28px 18px 0;background:var(--line)}
 .path li:first-child::before{border-radius:7px 0 0 7px}.path li:nth-child(2)::before{background:var(--lamp)}.path li:last-child::before{background:var(--teal);margin-right:0;border-radius:0 7px 7px 0}.path li:last-child{padding-right:0}
@@ -131,6 +131,11 @@ header{background:#4b2f45}.house{position:relative;padding-right:13%}.walls{marg
 .ex article:first-child{border:0;padding-top:0}.ex article>*{grid-column:2}.ex h3{grid-column:1;grid-row:1}.ex article>p:nth-of-type(1){grid-column:1;grid-row:2/span 3;color:var(--soft)}.ex strong{margin:0 0 6px;font-size:22px;grid-row:1}
 @media(max-width:860px){.ed .in{grid-template-columns:minmax(0,1fr);gap:22px}.house{padding-right:11%}.walls{margin:0 2%}}
 @media(max-width:560px){.house{padding-right:0}.house>.palm{display:none}.ex article,.ex .t{display:block}.ex strong{margin:8px 0 4px}}
+/* app filter */
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}.key button{display:flex;align-items:center;gap:10px;min-height:56px;font-weight:600;text-align:start}
+.key button:hover{border-color:var(--ink)}.key i{width:18px;height:18px;border-radius:3px;flex:none;background:linear-gradient(90deg,var(--lamp) 50%,#00857f 50%)}.key i.b{background:var(--lamp)}.key i.e{background:#00857f}.key strong{margin-inline-start:auto;font-size:20px;font-variant-numeric:tabular-nums}
+#kt{font-size:17px;margin-bottom:20px;min-height:52px}.r{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:baseline}.r+.r{margin-top:10px}
+@media(max-width:600px){.key{grid-template-columns:minmax(0,1fr)}.key button{min-height:48px}.r{grid-template-columns:minmax(0,1fr);gap:4px}#kt{min-height:78px}}
 </style>
 </head>
 <body>
@@ -159,8 +164,9 @@ header{background:#4b2f45}.house{position:relative;padding-right:13%}.walls{marg
 
 <section class="ed" id="apps"><div class="in"><div class="hd">
   <h2>What each edition includes</h2>
-  <p>Enterprise includes everything below. Community includes the yellow ones. The list follows Odoo’s own comparison page.</p></div><div class="bd">
-  <div class="key" id="key" role="group" aria-label="Highlight apps"><button data-f="">Show all</button><button data-f="b">In both editions</button><button data-f="e">Only in Enterprise</button></div>
+  <p>Pick a button to see what you get. The list follows Odoo’s own comparison page.</p></div><div class="bd">
+  <div class="key" id="key" role="group" aria-label="Choose which apps to show"><button data-f=""></button><button data-f="b"></button><button data-f="e"></button></div>
+  <p id="kt" aria-live="polite"></p>
   <div class="apps" id="al"></div>
 </div></div></section>
 
@@ -325,8 +331,16 @@ const oca=[['Financial reports','account-financial-reporting',1,1,0],['Profit an
 $('vt').innerHTML='<span></span>'+[18,19,20].map((v,i)=>`<span class="n0">Odoo ${v}<strong>${oca.reduce((n,o)=>n+o[i+2],0)}</strong><small>of 16</small></span>`).join('')+oca.map(o=>`<a href="https://github.com/OCA/${o[1]}">${o[0]}</a>`+o.slice(2).map(v=>`<span class="c ${v?'y':'n'}">${v?'Available':'Not yet'}</span>`).join('')).join('');
 
 const apps=[['Finance','Invoicing,Payments,Expenses','Full accounting,Payroll,Expense scanning,Documents,Spreadsheet,Sign,ESG'],['Sales','CRM,Sales,Point of sale','Subscriptions,Rental,Amazon connector'],['Websites','Website builder,Online shop,Blog,Forum,Live chat,eLearning',''],['Stock and factory','Inventory,Manufacturing,Purchase,Maintenance','Barcode,Shop floor and scheduling,Product design changes (PLM),Quality'],['Staff','Employees,Recruitment,Time off,Fleet','Referrals,Appraisals'],['Marketing','Email,SMS,Events,Surveys','Social media,Marketing automation'],['Services','Projects,Timesheets','Timesheet timer and approval,Helpdesk,Planning,Appointments'],['Office','Team chat,To-do,Calendar','Approvals,Phone calls,IoT devices,Knowledge,AI'],['General','Web browser on any device','Android and iOS app,Odoo support,Version upgrades,Hosting,Studio']];
-const li=(t,c)=>t?t.split(',').map(x=>`<li class="${c}${s.f&&s.f!==c?' dim':''}">${x}</li>`).join(''):'';
-function list(){$('al').innerHTML=apps.map(a=>`<div><b>${a[0]}</b><ul>${li(a[1],'b')}${li(a[2],'e')}</ul></div>`).join('');document.querySelectorAll('#key button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===s.f))}
+const count=k=>apps.reduce((n,a)=>n+(a[k]?a[k].split(',').length:0),0), nb=count(1), ne=count(2);
+const views={'':['All apps',nb+ne,`Yellow apps come with both editions. Green apps come only with Enterprise, which you pay for per user.`],
+ b:['In both editions',nb,`You get these ${nb} whichever edition you choose. On Community they have no licence fee.`],
+ e:['Only in Enterprise',ne,`Community does not include these ${ne}. You pay for Enterprise, or fill the gap with add-ons or custom work.`]};
+const row=(t,c,h)=>t&&(!s.f||s.f===c)?`<div class="r"><small>${h}</small><ul>${t.split(',').map(x=>`<li class="${c}">${x}</li>`).join('')}</ul></div>`:'';
+function list(){
+ $('al').innerHTML=apps.map(a=>[a[0],row(a[1],'b','Both editions')+row(a[2],'e','Enterprise only')]).filter(a=>a[1]).map(a=>`<div><b>${a[0]}</b><div>${a[1]}</div></div>`).join('');
+ document.querySelectorAll('#key button').forEach(b=>{const v=views[b.dataset.f];b.innerHTML=`<i class="${b.dataset.f}"></i><span>${v[0]}</span><strong>${v[1]}</strong>`;b.setAttribute('aria-pressed',b.dataset.f===s.f)});
+ $('kt').textContent=views[s.f][2];
+}
 $('key').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s.f=b.dataset.f;list()}});
 
 $('dl').innerHTML=[['Module or add-on','An extra piece you install to give Odoo a new feature.'],['OCA','Odoo Community Association, a non-profit group that shares free add-ons.'],['Licence','Permission to use the software. Enterprise charges for it by user.'],['Server','The computer that runs Odoo, often rented from a hosting company.'],['Odoo Online','Odoo’s simplest hosting. It does not accept custom modules.'],['Odoo.sh','Odoo’s hosting for companies with custom modules.'],['Studio','A tool for changing screens and forms without code.'],['General ledger','The full record of every financial entry.'],['Bank matching','Pairing bank transactions with invoices and bills. Also called reconciliation.'],['Sales journal','The list in Odoo where sales invoices are recorded.'],['ZATCA and Fatoora','The Saudi tax authority, and its e-invoicing platform.'],['GOSI','Saudi social insurance, paid through payroll.'],['WPS','Wage Protection System. A file shows that salaries were paid.'],['Mudad and Qiwa','Saudi platforms for wages and for labour services.'],['End of service','Money owed to an employee when they leave.'],['Credit note','A document that corrects or cancels an invoice.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
